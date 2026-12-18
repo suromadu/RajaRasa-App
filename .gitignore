@@ -1,0 +1,25 @@
+# Signing key dan rahasia — jangan pernah masuk repo
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+menu-password.txt
+.pesan-api-secret
+
+# Build output
+android-manual/build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Node / editor / OS
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log

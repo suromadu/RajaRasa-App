@@ -1,0 +1,1 @@
+{"description":"APK pembeli Soto Ayam Raja Rasa Lamongan","devDependencies":{"jsdom":"^25.0.0"},"name":"apk-pembeli-rajarasa","private":true,"scripts":{"test":"node test/ui-test.js"},"version":"1.7.0"}
