@@ -67,7 +67,7 @@ menimpa instalasi versi sebelumnya. APK yang ditandatangani key berbeda
 tidak bisa dipasang sebagai update di atas aplikasi lama.
 
 `build-apk.sh` tidak membuat key baru dan tidak menyimpan password.
-Build resmi di mesin Muse memakai key lama dari path lokal yang
+Build resmi di mesin memakai key lama dari path lokal yang
 di-gitignore, dengan password diberikan lewat environment:
 
 ```bash
