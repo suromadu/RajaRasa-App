@@ -5,38 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soto Raja Rasa</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FFF6E6;color:#3B2A1A;padding-bottom:96px}
-  header{background:linear-gradient(135deg,#B91F27,#E4572E);color:#fff;padding:16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FFF6E6;color:#111111;padding-bottom:96px}
+  header{background:linear-gradient(135deg,#000000,#262626);color:#fff;padding:16px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:5}
   header img{width:58px;height:64px;border-radius:14px;background:#FFF6E6;object-fit:contain;padding:2px;box-sizing:border-box}
   header h1{margin:0;font-size:21px} header p{margin:2px 0 0;opacity:.92;font-size:13px}
   main{padding:14px;max-width:640px;margin:0 auto}
-  .card{background:#FFFDF8;border:1px solid #F0DFC2;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,70,0,.06)}
-  h2{margin:0 0 10px;font-size:18px} .kecil{font-size:13px;color:#8A6D4B}
-  .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed #EBD9B8}
-  .item:last-child{border-bottom:none} .nama{font-weight:700} .harga{color:#B91F27;font-weight:800;white-space:nowrap}
-  .qty{display:flex;align-items:center;gap:8px} .qty button{width:48px;height:48px;border-radius:12px;border:1px solid #E8CFA3;background:#FFF1D6;font-size:20px;font-weight:800;color:#8A4B00}
+  .card{background:#FFFDF8;border:1px solid #FDE68A;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,70,0,.06)}
+  h2{margin:0 0 10px;font-size:18px} .kecil{font-size:13px;color:#57534E}
+  .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed #FDE68A}
+  .item:last-child{border-bottom:none} .nama{font-weight:700} .harga{color:#111111;font-weight:800;white-space:nowrap}
+  .qty{display:flex;align-items:center;gap:8px} .qty button{width:48px;height:48px;border-radius:12px;border:1px solid #FACC15;background:#FEF9C3;font-size:20px;font-weight:800;color:#713F12}
   .qty b{min-width:22px;text-align:center;font-size:17px}
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:#1E8A6E;color:#fff;margin-top:10px}
-  .btn.merah{background:#B91F27}.btn.krem{background:#FFE9C4;color:#7A4A00}.btn:disabled{opacity:.55}
-  label{display:block;font-weight:700;margin:12px 0 6px} input,textarea{width:100%;padding:13px;border:1px solid #E8CFA3;border-radius:12px;font-size:16px;background:#fff}
+  .btn.merah{background:#111111}.btn.krem{background:#FDE68A;color:#713F12}.btn:disabled{opacity:.55}
+  label{display:block;font-weight:700;margin:12px 0 6px} input,textarea{width:100%;padding:13px;border:1px solid #FACC15;border-radius:12px;font-size:16px;background:#fff}
   .baris{display:flex;justify-content:space-between;padding:7px 0} .total{font-size:20px;font-weight:900}
-  nav{position:fixed;left:0;right:0;bottom:0;background:#FFFDF8;border-top:1px solid #F0DFC2;display:flex;z-index:6}
-  nav button{flex:1;border:none;background:none;padding:12px 4px 14px;font-size:14px;font-weight:700;color:#8A6D4B}
-  nav button.aktif{color:#B91F27;background:#FFEFE0}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#FFFDF8;border-top:1px solid #FDE68A;display:flex;z-index:6}
+  nav button{flex:1;border:none;background:none;padding:12px 4px 14px;font-size:14px;font-weight:700;color:#57534E}
+  nav button.aktif{color:#111111;background:#FEF9C3}
   .tab{display:none}.tab.aktif{display:block}
   .status{font-size:22px;font-weight:900;text-align:center;padding:10px;border-radius:14px;background:#E7F6F0;color:#146B54}
-  .status.batal{background:#FFE1DE;color:#A11}
+  .status.batal{background:#FEF9C3;color:#A11}
   .badge-bayar{display:inline-block;border-radius:999px;padding:5px 14px;font-weight:900;font-size:15px;margin-top:8px}
-  .badge-bayar.lunas{background:#D8F3E7;color:#0D6B50}.badge-bayar.belum{background:#FFE1DE;color:#A11}
-  .langkah{display:flex;justify-content:space-between;margin:16px 2px 4px;font-size:12px;font-weight:700;color:#B9A27E}
+  .badge-bayar.lunas{background:#D8F3E7;color:#0D6B50}.badge-bayar.belum{background:#FEF9C3;color:#A11}
+  .langkah{display:flex;justify-content:space-between;margin:16px 2px 4px;font-size:12px;font-weight:700;color:#A8A29E}
   .langkah span.on{color:#1E8A6E}
-  .qris{width:100%;border-radius:14px;border:1px solid #F0DFC2}
-  #toast{position:fixed;left:16px;right:16px;bottom:84px;background:#3B2A1A;color:#fff;padding:14px;border-radius:14px;display:none;z-index:9;font-weight:600}
+  .qris{width:100%;border-radius:14px;border:1px solid #FDE68A}
+  #toast{position:fixed;left:16px;right:16px;bottom:84px;background:#111111;color:#fff;padding:14px;border-radius:14px;display:none;z-index:9;font-weight:600}
   .hp{position:absolute;left:-9999px;opacity:0;height:1px}
   #popupUpdate{position:fixed;inset:0;background:rgba(59,42,26,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
   #popupUpdate.tampil{display:flex}
   .popup-kotak{background:#FFFDF8;border-radius:18px;padding:20px;max-width:520px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 12px 36px rgba(0,0,0,.25)}
-  .popup-kotak h2{margin-bottom:6px}.catatan-rilis{white-space:pre-wrap;background:#FFF6E6;border:1px solid #F0DFC2;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;max-height:38vh;overflow:auto}
+  .popup-kotak h2{margin-bottom:6px}.catatan-rilis{white-space:pre-wrap;background:#FFF6E6;border:1px solid #FDE68A;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;max-height:38vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -459,27 +459,27 @@ function buatCanvasStruk(order) {
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = '#FFFDF8'; x.fillRect(0, 0, W, H);
-  x.strokeStyle = '#E8CFA3'; x.lineWidth = 3; x.strokeRect(10, 10, W - 20, H - 20);
+  x.strokeStyle = '#FACC15'; x.lineWidth = 3; x.strokeRect(10, 10, W - 20, H - 20);
   let y = 34;
   const logo = document.getElementById('logoHeader');
   if (logo && logo.complete && logo.naturalWidth) {
     const lw = 150, lh = lw * logo.naturalHeight / logo.naturalWidth;
     x.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 14;
   }
-  x.textAlign = 'center'; x.fillStyle = '#B91F27';
+  x.textAlign = 'center'; x.fillStyle = '#111111';
   x.font = '900 30px system-ui, sans-serif';
   x.fillText('SOTO AYAM RAJA RASA', W / 2, y); y += 30;
-  x.fillStyle = '#3B2A1A'; x.font = '700 20px system-ui, sans-serif';
+  x.fillStyle = '#111111'; x.font = '700 20px system-ui, sans-serif';
   x.fillText('LAMONGAN ASLI • SEJAK 2014', W / 2, y); y += 28;
-  x.font = '400 18px system-ui, sans-serif'; x.fillStyle = '#8A6D4B';
+  x.font = '400 18px system-ui, sans-serif'; x.fillStyle = '#57534E';
   x.fillText('Jl. Tanjungsari no. 5, Sukomanunggal, Surabaya Barat', W / 2, y); y += 34;
   x.font = '900 21px system-ui, sans-serif';
-  x.fillStyle = '#8A6D4B';
+  x.fillStyle = '#57534E';
   x.fillText('STRUK PESANAN (sementara)', W / 2, y); y += 16;
-  const garis = () => { x.strokeStyle = '#E8CFA3'; x.setLineDash([8, 6]);
+  const garis = () => { x.strokeStyle = '#FACC15'; x.setLineDash([8, 6]);
     x.beginPath(); x.moveTo(pad, y); x.lineTo(W - pad, y); x.stroke(); x.setLineDash([]); y += 30; };
   garis();
-  x.textAlign = 'left'; x.fillStyle = '#3B2A1A'; x.font = '400 20px system-ui, sans-serif';
+  x.textAlign = 'left'; x.fillStyle = '#111111'; x.font = '400 20px system-ui, sans-serif';
   const waktu = order.waktu ? new Date(order.waktu) : new Date();
   const tgl = waktu.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
   const jam = waktu.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.');
@@ -489,24 +489,24 @@ function buatCanvasStruk(order) {
   x.fillText('Status: ' + (LABEL_STATUS[order.status] || order.status || '-'), pad, y); y += 16;
   garis();
   for (const h of items) {
-    x.font = '700 21px system-ui, sans-serif'; x.fillStyle = '#3B2A1A';
+    x.font = '700 21px system-ui, sans-serif'; x.fillStyle = '#111111';
     x.textAlign = 'left'; x.fillText(h.name, pad, y);
     x.textAlign = 'right'; x.fillText(rp(h.price * h.qty), W - pad, y); y += 27;
-    x.font = '400 18px system-ui, sans-serif'; x.fillStyle = '#8A6D4B'; x.textAlign = 'left';
+    x.font = '400 18px system-ui, sans-serif'; x.fillStyle = '#57534E'; x.textAlign = 'left';
     x.fillText(h.qty + ' x ' + rp(h.price), pad, y); y += 29;
   }
   garis();
-  x.fillStyle = '#B91F27'; x.font = '900 28px system-ui, sans-serif';
+  x.fillStyle = '#111111'; x.font = '900 28px system-ui, sans-serif';
   x.textAlign = 'left'; x.fillText('TOTAL', pad, y);
   x.textAlign = 'right'; x.fillText(rp(order.total), W - pad, y); y += 38;
-  x.fillStyle = '#3B2A1A'; x.font = '400 19px system-ui, sans-serif'; x.textAlign = 'left';
+  x.fillStyle = '#111111'; x.font = '400 19px system-ui, sans-serif'; x.textAlign = 'left';
   const lunas = order.bayarStatus === 'lunas';
   x.font = '900 21px system-ui, sans-serif';
-  x.fillStyle = lunas ? '#0D6B50' : '#B91F27';
+  x.fillStyle = lunas ? '#0D6B50' : '#111111';
   x.fillText(lunas
     ? 'Pembayaran: LUNAS' + ((order.bayarMetode || final?.bayar) ? ' (' + String(order.bayarMetode || final.bayar).toUpperCase() + ')' : '') + ' ✅'
     : 'Pembayaran: BELUM BAYAR', pad, y); y += 30;
-  x.font = '400 19px system-ui, sans-serif'; x.fillStyle = '#3B2A1A';
+  x.font = '400 19px system-ui, sans-serif'; x.fillStyle = '#111111';
   if (!lunas) { x.fillText('Bayar: QRIS / tunai saat ambil', pad, y); y += 30; }
   if (order.catatan) { x.fillText('Catatan: ' + order.catatan, pad, y); y += 30; }
   if (final?.selesaiPada || order.selesaiPada) {
@@ -514,7 +514,7 @@ function buatCanvasStruk(order) {
     x.fillText('Selesai: ' + sw.toLocaleDateString('id-ID') + ' ' +
       sw.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB', pad, y); y += 30;
   }
-  y += 8; x.textAlign = 'center'; x.fillStyle = '#8A6D4B';
+  y += 8; x.textAlign = 'center'; x.fillStyle = '#57534E';
   x.font = 'italic 400 19px system-ui, sans-serif';
   x.fillText('Terima Kasih Atas Kunjungan Anda', W / 2, y); y += 27;
   x.fillText('Raja Rasa, Harga Rakyat', W / 2, y);
