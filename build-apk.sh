@@ -27,8 +27,8 @@ cp "$ROOT/www/index.html" "$BUILD/assets/www/"
   -A "$BUILD/assets" \
   --min-sdk-version 23 \
   --target-sdk-version 35 \
-  --version-code 8 \
-  --version-name 1.7 \
+  --version-code 9 \
+  --version-name 1.9 \
   "$BUILD/compiled/res.zip"
 
 # Compile Java
@@ -59,7 +59,7 @@ if [ ! -f "$KEYSTORE" ]; then
   exit 1
 fi
 : "${KEYSTORE_PASSWORD:?Set KEYSTORE_PASSWORD di environment, jangan tulis di repo}"
-OUT="${APK_OUT:-$HOME/workspace/your_files/kasir-rajarasa/apk-pembeli-raja-rasa-v1.7.apk}"
+OUT="${APK_OUT:-$HOME/workspace/your_files/kasir-rajarasa/apk-pembeli-raja-rasa-v1.9.apk}"
 mkdir -p "$(dirname "$OUT")"
 "$JAVA_HOME/bin/java" -jar "$BT/lib/apksigner.jar" sign \
   --ks "$KEYSTORE" --ks-pass "pass:$KEYSTORE_PASSWORD" \
