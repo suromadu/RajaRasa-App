@@ -13,7 +13,7 @@
   .card{background:#FFFDF8;border:1px solid #FDE68A;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(120,70,0,.06)}
   h2{margin:0 0 10px;font-size:18px} .kecil{font-size:13px;color:#57534E}
   .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed #FDE68A}
-  .item:last-child{border-bottom:none} .nama{font-weight:700} .harga{color:#111111;font-weight:800;white-space:nowrap}
+  .item:last-child{border-bottom:none} .nama{font-weight:700} .harga{color:#000000;font-weight:800;white-space:nowrap}
   .qty{display:flex;align-items:center;gap:8px} .qty button{width:48px;height:48px;border-radius:12px;border:1px solid #FACC15;background:#FEF9C3;font-size:20px;font-weight:800;color:#713F12}
   .qty b{min-width:22px;text-align:center;font-size:17px}
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:#1E8A6E;color:#fff;margin-top:10px}
@@ -22,7 +22,7 @@
   .baris{display:flex;justify-content:space-between;padding:7px 0} .total{font-size:20px;font-weight:900}
   nav{position:fixed;left:0;right:0;bottom:0;background:#FFFDF8;border-top:1px solid #FDE68A;display:flex;z-index:6}
   nav button{flex:1;border:none;background:none;padding:12px 4px 14px;font-size:14px;font-weight:700;color:#57534E}
-  nav button.aktif{color:#111111;background:#FEF9C3}
+  nav button.aktif{color:#000000;background:#FEF9C3}
   .tab{display:none}.tab.aktif{display:block}
   .status{font-size:22px;font-weight:900;text-align:center;padding:10px;border-radius:14px;background:#E7F6F0;color:#146B54}
   .status.batal{background:#FEF9C3;color:#A11}
@@ -83,7 +83,7 @@
       <button class="btn krem" id="btnWa" type="button">Chat WhatsApp Warung</button>
       <button class="btn krem" id="btnSaluran" type="button">Ikuti Saluran WhatsApp</button>
       <p class="kecil">Harga Rakyat, Rasa Raja 👑</p>
-      <p class="kecil">Versi aplikasi: <b id="versiApp">1.7</b></p>
+      <p class="kecil">Versi aplikasi: <b id="versiApp">1.9</b></p>
       <button class="btn krem" id="btnCekUpdate" type="button">🔄 Cek Update</button>
       <p class="kecil" id="statusUpdate"></p>
     </div>
@@ -106,12 +106,29 @@
 <div id="toast"></div>
 <script>
 'use strict';
-const SERVER = 'https://whatsapp-bot-xqzh.go.altare.global';
+// Alamat API pesanan/bot (domain sendiri Kang, menunjuk aplikasi Altare
+// whatsapp-bot yang sama). Pengaturan lama yang persis alamat Altare lama
+// dimigrasikan otomatis; alamat kustom lain tidak ditimpa.
+const SERVER_DEFAULT = 'https://mybot.is-an.ai';
+const HOST_BOT_LAMA = 'whatsapp-bot-' + 'xqzh.go.altare.global';
+function normalisasiServerBot(nilai) {
+  const s = String(nilai || '').trim().replace(/\/+$/, '');
+  if (!s) return SERVER_DEFAULT;
+  try {
+    const u = new URL(s);
+    if (u.protocol === 'https:' && u.hostname.toLowerCase() === HOST_BOT_LAMA
+        && (u.pathname === '' || u.pathname === '/') && !u.search && !u.hash) {
+      return SERVER_DEFAULT;
+    }
+  } catch (e) {}
+  return s;
+}
+const SERVER = SERVER_DEFAULT;
 const MENU_URL = 'https://rajarasa-nota.vercel.app/api/menu';
 const WA_URL = 'https://wa.me/628888703920';
 const SALURAN_URL = 'https://whatsapp.com/channel/0029VbECt16K0IBruVXNiZ03';
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Soto+Ayam+Raja+Rasa+Lamongan+Tanjungsari+5+Surabaya';
-const APP_VERSION = '1.7';
+const APP_VERSION = '1.9';
 // Ganti satu baris ini setelah repo GitHub dibuat, contoh: 'kang/apk-pembeli-rajarasa'.
 let GITHUB_REPO = 'suromadu/RajaRasa-App';
 const native = !!(window.AndroidNative && window.AndroidNative.http);
@@ -135,6 +152,26 @@ if (!pesananAktif || typeof pesananAktif !== 'object' || Array.isArray(pesananAk
   || typeof pesananAktif.id !== 'string' || !pesananAktif.id
   || typeof pesananAktif.token !== 'string' || !pesananAktif.token) pesananAktif = null;
 let statusTerakhir = pesananAktif?.status || '';
+// Migrasi alamat server tersimpan di localStorage (bila ada dari versi
+// lama): nilai persis alamat Altare lama -> domain baru, permanen;
+// alamat kustom lain tidak ditimpa; nilai kosong -> default baru.
+// Pesanan aktif, token status, dan pengaturan lain tidak disentuh
+// selain field server itu sendiri.
+(function migrasiAlamatServer() {
+  for (const kunci of ['serverBot', 'server']) {
+    const lama = store.get(kunci);
+    if (lama === null) continue;
+    const baru = normalisasiServerBot(lama);
+    if (baru !== lama) store.set(kunci, baru);
+  }
+  if (pesananAktif && typeof pesananAktif.server === 'string') {
+    const baru = normalisasiServerBot(pesananAktif.server);
+    if (baru !== pesananAktif.server) {
+      pesananAktif = { ...pesananAktif, server: baru };
+      store.set('pesananAktif', JSON.stringify(pesananAktif));
+    }
+  }
+})();
 // Riwayat tidak pernah ditampilkan di UI, jadi tokennya tidak perlu
 // disimpan. Migrasi: buang token dari riwayat lama yang sudah terlanjur ada.
 function riwayatTanpaToken(daftar) {
@@ -466,7 +503,7 @@ function buatCanvasStruk(order) {
     const lw = 150, lh = lw * logo.naturalHeight / logo.naturalWidth;
     x.drawImage(logo, (W - lw) / 2, y, lw, lh); y += lh + 14;
   }
-  x.textAlign = 'center'; x.fillStyle = '#111111';
+  x.textAlign = 'center'; x.fillStyle = '#000000';
   x.font = '900 30px system-ui, sans-serif';
   x.fillText('SOTO AYAM RAJA RASA', W / 2, y); y += 30;
   x.fillStyle = '#111111'; x.font = '700 20px system-ui, sans-serif';
@@ -496,13 +533,13 @@ function buatCanvasStruk(order) {
     x.fillText(h.qty + ' x ' + rp(h.price), pad, y); y += 29;
   }
   garis();
-  x.fillStyle = '#111111'; x.font = '900 28px system-ui, sans-serif';
+  x.fillStyle = '#000000'; x.font = '900 28px system-ui, sans-serif';
   x.textAlign = 'left'; x.fillText('TOTAL', pad, y);
   x.textAlign = 'right'; x.fillText(rp(order.total), W - pad, y); y += 38;
   x.fillStyle = '#111111'; x.font = '400 19px system-ui, sans-serif'; x.textAlign = 'left';
   const lunas = order.bayarStatus === 'lunas';
   x.font = '900 21px system-ui, sans-serif';
-  x.fillStyle = lunas ? '#0D6B50' : '#111111';
+  x.fillStyle = lunas ? '#0D6B50' : '#000000';
   x.fillText(lunas
     ? 'Pembayaran: LUNAS' + ((order.bayarMetode || final?.bayar) ? ' (' + String(order.bayarMetode || final.bayar).toUpperCase() + ')' : '') + ' ✅'
     : 'Pembayaran: BELUM BAYAR', pad, y); y += 30;
